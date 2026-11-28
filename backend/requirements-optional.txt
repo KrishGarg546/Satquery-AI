@@ -1,0 +1,3 @@
+# Optional: oriented-bounding-box detector for aerial imagery (DOTA-trained YOLO weights).
+# See docs/ARCHITECTURE.md ("Object detection") for how to enable it.
+ultralytics>=8.2

@@ -1,0 +1,56 @@
+# Local secrets and environment overrides; keep the example templates.
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env.local
+
+# Python environments, caches and build outputs.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Node environments, caches and build outputs.
+node_modules/
+.next/
+out/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Generated app data, indexes, databases and model weights.
+/data/*
+!/data/.gitkeep
+*.db
+*.db-shm
+*.db-wal
+*.faiss
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.zip
+
+# Satellite products and imagery are local input data, never source artifacts.
+*.SAFE/
+*.safe/
+*.jp2
+*.JP2
+*.tif
+*.tiff
+
+# OS noise.
+.DS_Store
+._*
+Thumbs.db

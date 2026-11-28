@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body { background: #0E1B26; color: #DCE7ED; }
+body { font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid #E0B25E; outline-offset: 2px; border-radius: 4px; }
+::selection { background: #E0B25E55; }
+* { scrollbar-width: thin; scrollbar-color: #27404F transparent; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-contour text-basin hover:bg-[#ECC272]; }
+  .btn-ghost { @apply btn border border-line text-ink hover:bg-raised; }
+  .btn-quiet { @apply btn text-mute hover:bg-raised hover:text-ink; }
+  .card { @apply rounded border border-line bg-panel; }
+  .field { @apply w-full rounded border border-line bg-basin px-3 py-2 text-sm text-ink placeholder:text-mute/70; }
+  .meta-label { @apply text-xs text-mute; }
+}
+
+/* Survey frame: crop marks at the corners of every image, like a map sheet. */
+.survey-frame { position: relative; }
+.survey-frame::before, .survey-frame::after,
+.survey-frame > .tick-bl, .survey-frame > .tick-br { content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none; z-index: 5; border: 0 solid #E0B25E; }
+.survey-frame::before { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+.survey-frame::after { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+.survey-frame > .tick-bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+.survey-frame > .tick-br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+.graticule {
+  background-image:
+    linear-gradient(to right, #27404F55 1px, transparent 1px),
+    linear-gradient(to bottom, #27404F55 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.skeleton { @apply animate-pulse rounded bg-raised; }
+
+.prose-sq p { margin: 0 0 0.6rem; line-height: 1.6; }
+.prose-sq ul { margin: 0 0 0.6rem 1.1rem; list-style: disc; }
+.prose-sq ol { margin: 0 0 0.6rem 1.1rem; list-style: decimal; }
+.prose-sq li { margin: 0.15rem 0; line-height: 1.55; }
+.prose-sq h1, .prose-sq h2, .prose-sq h3 { font-weight: 600; margin: 1.1rem 0 0.5rem; }
+.prose-sq h1 { font-size: 1.35rem; } .prose-sq h2 { font-size: 1.15rem; } .prose-sq h3 { font-size: 1rem; color: #E0B25E; }
+.prose-sq table { border-collapse: collapse; width: 100%; font-size: 0.8rem; margin: 0.5rem 0 1rem; display: block; overflow-x: auto; }
+.prose-sq th, .prose-sq td { border: 1px solid #27404F; padding: 0.35rem 0.6rem; text-align: left; vertical-align: top; }
+.prose-sq th { background: #1A3040; }
+.prose-sq img { display: inline-block; max-width: 100%; margin: 2px; border-radius: 4px; border: 1px solid #27404F; }
+.prose-sq code { font-family: "IBM Plex Mono", monospace; font-size: 0.85em; background: #1A3040; padding: 0 4px; border-radius: 3px; }
+.prose-sq em { color: #8DA3B1; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
