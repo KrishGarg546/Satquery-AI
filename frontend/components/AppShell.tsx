@@ -7,7 +7,7 @@ import { FileText, LayoutDashboard, Map, Menu, MessagesSquare, Settings, SplitSq
 import { api } from "@/lib/api";
 
 const NAV = [
-  { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/", label: "Home", icon: LayoutDashboard },
   { href: "/explorer", label: "Image explorer", icon: Map },
   { href: "/assistant", label: "AI assistant", icon: MessagesSquare },
   { href: "/compare", label: "Compare", icon: SplitSquareHorizontal },
@@ -17,14 +17,14 @@ const NAV = [
 
 function Logo() {
   return (
-    <div className="flex items-center gap-2.5">
+    <Link href="/" aria-label="SatQuery AI home" className="flex items-center gap-2.5 rounded-sm">
       <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden>
         <rect x="1" y="1" width="24" height="24" stroke="#E0B25E" strokeWidth="1.5" />
         <path d="M1 9h24M1 17h24M9 1v24M17 1v24" stroke="#27404F" strokeWidth="1" />
         <circle cx="13" cy="13" r="4" stroke="#E0B25E" strokeWidth="1.5" />
       </svg>
       <span className="text-[17px] font-semibold tracking-tight">SatQuery<span className="ml-1 font-normal text-mute">AI</span></span>
-    </div>
+    </Link>
   );
 }
 

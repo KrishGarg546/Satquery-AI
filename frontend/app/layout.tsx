@@ -6,8 +6,8 @@ import { ToastProvider } from "@/components/Toaster";
 import { ImagesProvider } from "@/hooks/useImages";
 
 export const metadata: Metadata = {
-  title: "SatQuery AI",
-  description: "Ask questions about satellite imagery in natural language.",
+  title: { default: "SatQuery AI | Satellite imagery intelligence", template: "%s | SatQuery AI" },
+  description: "Explore satellite imagery, inspect geospatial evidence, ask questions and create reports with SatQuery AI.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
