@@ -161,6 +161,10 @@ Errors always look like `{"error": {"code": "...", "message": "..."}}`.
 | Frontend type-check and production build | Browser UI and SAFE folder picker on the presentation Mac |
 | Synthetic folder/ZIP tests and the actual SAFE R10m bands, NoData masks, BOA scaling, B04/B03/B02 RGB and B08/B04 NDVI | SAFE SCL cloud/shadow/snow masking; optional YOLO detector |
 
+## Project evaluation
+
+See [the evaluation notebook](notebooks/project_evaluation.ipynb) for the evidence-based score matrix, weighted implementation-readiness index, category scores, and unscored limitations. Its ratings describe engineering verification and demo readiness; they are not scientific accuracy scores. The latest landing-page change is explicitly marked as not build-verified.
+
 ## Screenshots
 
 None are included, because the UI could not be rendered where this was built. After your first run, add images to `docs/screenshots/` and link them here.
